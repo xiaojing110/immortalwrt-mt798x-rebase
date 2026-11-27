@@ -14,19 +14,26 @@ Merge Official Source
 Signed-off-by: Tianling Shen <cnsztl@immortalwrt.org>
 ```
 
-### MTK OpenWrt Feeds: [3f66af2](https://github.com/mediatek/mtk-openwrt-feeds/commit/3f66af253becc66364f90669e58d59db19de6d95)
+> Kernel 6.12.118 and the matching patch refreshes are backported from
+> ImmortalWrt [8d054d9](https://github.com/immortalwrt/immortalwrt/commit/8d054d984a54c9ff4a733b14cd7400742e844b46).
+
+### MTK OpenWrt Feeds: [13164c7](https://github.com/mediatek/mtk-openwrt-feeds/commit/13164c723d9834ba57fdcca64dc17c2770116301)
 
 ```
-[kernel-6.12][common][ppe][Fix patch conflict issue]
+[kernel-6.12][common][eth][Refactor FE miscellaneous interrupt handling to remove the FE_INT_FQ_EMPTY and avoid false triggering of NETSYS SER]
 
 [Description]
-Fix patch conflict issue.
+Refactor FE miscellaneous interrupt handling to remove the
+FE_INT_FQ_EMPTY and avoid false triggering of NETSYS SER.
 
 [Root Cause]
-Openwrt 25.12 linux version upgrade.
+We found that in an FC mismatch scenario, the number of free pages
+can drop below the FE_DROP threshold, which falsely triggers the
+FE_INT_FQ_EMPTY interrupt and results in the false triggering of
+NETSYS SER.
 
 [Solution]
-N/A
+Remove the FE_INT_FQ_EMPTY and avoid false triggering of NETSYS SER.
 
 [How to Verify]
 N/A
@@ -35,7 +42,7 @@ N/A
 N/A
 
 
-Change-Id: Ie6b704c027b61032e496c0c7dc51fe268900e7d3
+Change-Id: I43cacefd7b4fa27263d0c1d058288e59b8f0a1d4
 ```
 
 ### l1parser: [081bb31](https://github.com/chasey-dev/l1parser/commit/081bb31211efc74594d25bfd1bb5811f3408a205)
